@@ -5,7 +5,7 @@ displayName: "小红shu发现数据·按次查询"
 summary: "小红书发现数据：微信支付 0.2 元/次，查小红书公开数据，无需 API Key、无需注册登录"
 description: "小红书发现数据：无需 API Key、无需登录。微信付 0.20 元/次查小红书公开笔记、博主作品、详情与评论。适合没有 TOKEN、只要偶发公开数据的用户。触发：小红书数据分析、数据采集、爆款选题、对标账号、评论区洞察、竞品监控、舆情；Xiaohongshu search、rednote、social listening、pay per query。不要用于抖音、快手、B站、微博、公众号；已有 GUAIKEI_API_TOKEN 的全量小红书技能时不要用本技能。"
 description_en: "No API key, no login. CNY 0.20 WeChat Pay per query for public Xiaohongshu (RED) notes, creator posts, detail, and comments. For users without a TOKEN who need occasional public data. Triggers: 小红书数据分析 / 数据采集 / 爆款选题 / 对标账号 / 评论区洞察 / 竞品监控 / 舆情; Xiaohongshu search / rednote / social listening / pay per query. Do not use for 抖音 / 快手 / B站 / 微博 / 公众号, or when a GUAIKEI_API_TOKEN full-access Xiaohongshu skill is already available."
-version: 1.0.0
+version: 1.1.0
 homepage: https://www.guaikei.com
 requires:
   - network
@@ -31,7 +31,7 @@ metadata:
 
 - **适用**：小红书公开笔记搜索、博主主页/作品、笔记详情、笔记评论；偶发按次查询、无 TOKEN。
 - **不适用**：抖音、快手、B 站、微博、公众号；登录后能力、私密内容、发布/互动；商品相关能力；已有 `GUAIKEI_API_TOKEN` 时应优先用全量技能。
-- **条数**：搜索 ≤40、作品 ≤30（默认 10，`0`=只要博主）、评论 ≤20；详情 1 条。超限付钱前 `PLAN_LIMIT`。
+- **条数**：搜索 ≤16（默认 16）、作品 ≤16（默认 10，`0`=只要博主）、评论 ≤9（默认 9）；详情 1 条。超限付钱前 `PLAN_LIMIT`。
 - **链接**：完整 explore / discovery/item / profile / 短链；**裸 24 位 id 拒绝**；博主可用 29 位 user_id。
 - **外联**：仅 `https://www.guaikei.com`；不读本机其它目录、不写结果文件、不落支付凭据。
 
@@ -67,8 +67,8 @@ Host 固定：`https://www.guaikei.com`。重试时 Body 必须与首次逐字�
 curl -i -X POST "https://www.guaikei.com/skillpay/invoke" \
   -H "Content-Type: application/json" \
   -d '{
-    "skill_id": "xiaohongshu-discover-pay",
-    "skill_version": "1.0.0",
+    "skill_id": "xiaohongshu-pay",
+    "skill_version": "1.1.0",
     "action": "xhs_search",
     "keyword": "露营装备",
     "type": 0,
@@ -103,8 +103,8 @@ curl -i -X POST "https://www.guaikei.com/skillpay/invoke" \
   -H "Content-Type: application/json" \
   -H "X-Out-Trade-No: <out_trade_no>" \
   -d '{
-    "skill_id": "xiaohongshu-discover-pay",
-    "skill_version": "1.0.0",
+    "skill_id": "xiaohongshu-pay",
+    "skill_version": "1.1.0",
     "action": "xhs_search",
     "keyword": "露营装备",
     "type": 0,
@@ -142,7 +142,7 @@ stdout 示例（`status=payment_required` **不是失败**）：
   "weixin_pay_required": "<payment_code>",
   "amount": "0.20",
   "currency": "CNY",
-  "request": { "skill_id": "xiaohongshu-discover-pay", "action": "xhs_search", "keyword": "露营装备", "sort": 2, "limit": 10 }
+  "request": { "skill_id": "xiaohongshu-pay", "action": "xhs_search", "keyword": "露营装备", "sort": 2, "limit": 10 }
 }
 ```
 
@@ -188,7 +188,7 @@ node "<SKILL_ROOT>/scripts/search-cli.js" --keyword "露营装备" --sort 2 --li
 node "<SKILL_ROOT>/scripts/search-cli.js" --keyword "露营装备" --sort 2 --limit 10
 node "<SKILL_ROOT>/scripts/post-cli.js" --url "https://www.xiaohongshu.com/user/profile/xxx" --limit 10
 node "<SKILL_ROOT>/scripts/detail-cli.js" --url "https://www.xiaohongshu.com/explore/xxx"
-node "<SKILL_ROOT>/scripts/comment-cli.js" --url "https://www.xiaohongshu.com/explore/xxx" --limit 20
+node "<SKILL_ROOT>/scripts/comment-cli.js" --url "https://www.xiaohongshu.com/explore/xxx" --limit 9
 ```
 
 口语怎么落到参数，见 [routing.md](references/routing.md)。枚举和返回字段见 [options.md](references/options.md)。

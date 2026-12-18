@@ -6,7 +6,7 @@
 
 **About this skill**: Pay-per-query public Xiaohongshu (RED) data. Keyword search for notes, a creator's posts and follower counts, one note's detail, and comments. About **CNY 0.20 + 10–20 seconds** each. It does not log in, post, like, comment, or send DMs; it is for public content research, topic insight, peer-account analysis, and comment-theme summaries—it must not invent contact fields that are not returned. Keywords: Xiaohongshu search, rednote, xhs, comments, topic research, peer accounts, competitor analysis, public opinion, pay per query, WeChat Pay.
 
-**Version**: `1.0.0`. Changelog: `references/changelog.md` (Chinese). Needs Node.js 18+. Feedback: [小红书发现数据·按次查询](https://www.guaikei.com).
+**Version**: `1.1.0`. Changelog: `references/changelog.md` (Chinese). Needs Node.js 18+. Feedback: [小红书发现数据·按次查询](https://www.guaikei.com).
 
 Try one query first. For multi-step goals, say the total cost before running.
 
@@ -16,10 +16,10 @@ For daily use or higher limits, register with a phone number at [小红书发现
 
 | Goal | What to say / run | How much | Next step after results | About |
 | --- | --- | --- | --- | --- |
-| Breakout topics | Search keyword, most liked | Up to 40 | Detail on top 1–3; comments on the top note | search 0.2 + detail 0.2 + comments 0.2 ≈ **CNY 0.6** |
-| One creator | Paste profile → posts | Up to 30; default 10; `limit 0` = counts only | Detail/comments on single notes if needed | posts from 0.2 |
+| Breakout topics | Search keyword, most liked | Up to 16 | Detail on top 1–3; comments on the top note | search 0.2 + detail 0.2 + comments 0.2 ≈ **CNY 0.6** |
+| One creator | Paste profile → posts | Up to 16; default 10; `limit 0` = counts only | Detail/comments on single notes if needed | posts from 0.2 |
 | One note | Paste link → detail | That note | Comments if you need quotes | detail 0.2; +comments 0.4 |
-| Comment pain points | Paste link → comments | Up to 20 | Shape with `deliverables.md` | comments 0.2 |
+| Comment pain points | Paste link → comments | Up to 9 | Shape with `deliverables.md` | comments 0.2 |
 
 JSON includes title, author, likes, comments, collects, shares, link, and publish time. Shape it with `references/deliverables.md`. Results are an API snapshot; freshness follows the API.
 
@@ -54,10 +54,10 @@ node scripts/search-cli.js --keyword "camping gear" --sort 2 --limit 10 --dry-ru
 
 ```bash
 node scripts/search-cli.js --keyword "camping gear" --sort 2 --limit 10
-node scripts/post-cli.js --url "https://www.xiaohongshu.com/user/profile/xxx" --limit 20
+node scripts/post-cli.js --url "https://www.xiaohongshu.com/user/profile/xxx" --limit 16
 node scripts/post-cli.js --url "https://www.xiaohongshu.com/user/profile/xxx" --limit 0
 node scripts/detail-cli.js --url "https://www.xiaohongshu.com/explore/xxx"
-node scripts/comment-cli.js --url "https://www.xiaohongshu.com/explore/xxx" --limit 20
+node scripts/comment-cli.js --url "https://www.xiaohongshu.com/explore/xxx" --limit 9
 ```
 
 Sort: `--sort 0` comprehensive, `1` latest, `2` most liked, `3` most comments, `4` most collects. Time: `--time 1` day, `2` week, `3` half year. Video `--type 1`, image notes `--type 2`.
@@ -79,7 +79,7 @@ Sample JSON shape after payment:
   "message": "ok",
   "out_trade_no": "S...",
   "task_id": "...",
-  "request": { "skill_id": "xiaohongshu-discover-pay", "action": "xhs_search", "keyword": "camping gear", "limit": 10 },
+  "request": { "skill_id": "xiaohongshu-pay", "action": "xhs_search", "keyword": "camping gear", "limit": 10 },
   "results": []
 }
 ```
@@ -90,10 +90,10 @@ Full samples: `examples/sample-output.json` and `examples/sample-envelopes.json`
 
 | Command | Role | Limit |
 | --- | --- | --- |
-| `scripts/search-cli.js` | Keyword note search | 1–40, default 20 |
-| `scripts/post-cli.js` | Creator profile / notes | 0–30, default 10 |
+| `scripts/search-cli.js` | Keyword note search | 1–16, default 16 |
+| `scripts/post-cli.js` | Creator profile / notes | 0–16, default 10 |
 | `scripts/detail-cli.js` | One note detail | 1 |
-| `scripts/comment-cli.js` | One note comments | 1–20, default 10 |
+| `scripts/comment-cli.js` | One note comments | 1–9, default 9 |
 
 Agent rules, payment steps, and errors: `SKILL.md`.
 

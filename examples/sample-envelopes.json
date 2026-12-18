@@ -10,8 +10,8 @@
     "amount": "0.20",
     "currency": "CNY",
     "request": {
-      "skill_id": "xiaohongshu-discover-pay",
-      "skill_version": "1.0.0",
+      "skill_id": "xiaohongshu-pay",
+      "skill_version": "1.1.0",
       "action": "xhs_search",
       "keyword": "露营装备",
       "type": 0,
@@ -27,8 +27,8 @@
     "out_trade_no": "S202611290000000000000002",
     "task_id": "00000000-0000-4000-8000-000000000002",
     "request": {
-      "skill_id": "xiaohongshu-discover-pay",
-      "skill_version": "1.0.0",
+      "skill_id": "xiaohongshu-pay",
+      "skill_version": "1.1.0",
       "action": "xhs_search",
       "keyword": "极不可能命中的词xyz",
       "type": 0,
@@ -45,8 +45,8 @@
     "out_trade_no": "S202611290000000000000003",
     "task_id": "00000000-0000-4000-8000-000000000003",
     "request": {
-      "skill_id": "xiaohongshu-discover-pay",
-      "skill_version": "1.0.0",
+      "skill_id": "xiaohongshu-pay",
+      "skill_version": "1.1.0",
       "action": "xhs_post",
       "url": "https://www.xiaohongshu.com/user/profile/66a8aaaaaaaaaaaaaaaaaaaa",
       "limit": 10

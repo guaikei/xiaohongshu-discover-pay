@@ -6,8 +6,8 @@
   "out_trade_no": "S202611290000000000000001",
   "task_id": "00000000-0000-4000-8000-000000000001",
   "request": {
-    "skill_id": "xiaohongshu-discover-pay",
-    "skill_version": "1.0.0",
+    "skill_id": "xiaohongshu-pay",
+    "skill_version": "1.1.0",
     "action": "xhs_search",
     "keyword": "露营装备",
     "type": 0,

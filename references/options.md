@@ -10,7 +10,7 @@
 
 `--json-args` 可与命令行 flag 混用：**以命令行最终解析结果为准**（后出现的覆盖先前的）；付费重试请看 stdout 里的 `request`，不要凭记忆拼参。`--out-trade-no` / `--url` / `--keyword` / `--expired_at` 必须带值，裸 flag 会在付钱前失败。
 
-付费版条数：搜索 ≤40，作品 ≤30，评论 ≤20。非法枚举或越界数量会在付钱前失败，不会改成默认值。
+付费版条数：搜索 ≤16，作品 ≤16，评论 ≤9。非法枚举或越界数量会在付钱前失败，不会改成默认值。
 
 ## 1. 先选命令
 
@@ -35,7 +35,7 @@ node scripts/search-cli.js --keyword "夏季穿搭" [选项]
 | `--type` | 内容类型 | `0` 全部（默认），`1` 视频，`2` 图文 |
 | `--sort` | 排序 | `0` 综合（默认），`1` 最新，`2` 最多点赞，`3` 最多评论，`4` 最多收藏 |
 | `--time` | 发布时间 | `0` 全部（默认），`1` 一天内，`2` 一周内，`3` 半年内 |
-| `--limit` | 返回数量 | `1–40`，默认 `20` |
+| `--limit` | 返回数量 | `1–16`，默认 `16` |
 | `--out-trade-no` | 支付单号 | 付完后重试时带上 |
 | `--dry-run` | 只校验 | 不下单 |
 | `--help` `-h` | 帮助 | 无 |
@@ -68,13 +68,13 @@ node scripts/detail-cli.js --url "https://www.xiaohongshu.com/explore/xxx?xsec_t
 ## 4. 博主笔记
 
 ```bash
-node scripts/post-cli.js --url "https://www.xiaohongshu.com/user/profile/xxx?xsec_token=yyy" --limit 20
+node scripts/post-cli.js --url "https://www.xiaohongshu.com/user/profile/xxx?xsec_token=yyy" --limit 16
 ```
 
 | 参数 | 说明 | 取值 / 默认 |
 | --- | --- | --- |
 | `--url` | 博主主页或 `user_id`，必填 | 最长约 300 字符 |
-| `--limit` | 笔记数量 | `0–30`（0 = 只要博主互动数据），默认 `10` |
+| `--limit` | 笔记数量 | `0–16`（0 = 只要博主互动数据），默认 `10` |
 | `--out-trade-no` / `--dry-run` / `--help` | 同搜索 | |
 
 支持 `https://www.xiaohongshu.com/user/profile/{user_id}`、第 3 节里的四类短链，以及 **29 位**十六进制 `user_id`。裸 24 位 id 不接受。
@@ -86,7 +86,7 @@ node scripts/post-cli.js --url "https://www.xiaohongshu.com/user/profile/xxx?xse
 ## 5. 笔记评论
 
 ```bash
-node scripts/comment-cli.js --url "https://www.xiaohongshu.com/explore/xxx" --limit 20
+node scripts/comment-cli.js --url "https://www.xiaohongshu.com/explore/xxx" --limit 9
 node scripts/comment-cli.js --url "https://www.xiaohongshu.com/explore/xxx" --expired_at 30
 node scripts/comment-cli.js --url "https://www.xiaohongshu.com/explore/xxx" --expired_at "2026-10-01 12:00:00"
 ```
@@ -95,7 +95,7 @@ node scripts/comment-cli.js --url "https://www.xiaohongshu.com/explore/xxx" --ex
 | --- | --- | --- |
 | `--url` | 笔记链接，必填 | explore / discovery/item / 短链；不要裸 24 位 id |
 | `--expired_at` / `--expire` | 评论时间过滤 | 见下方双语义说明 |
-| `--limit` | 评论数量 | `1–20`，默认 `10` |
+| `--limit` | 评论数量 | `1–9`，默认 `9` |
 | `--out-trade-no` / `--dry-run` / `--help` | 同搜索 | |
 
 `expired_at` **双语义**（过滤时间，不是页码）：
@@ -118,4 +118,4 @@ node scripts/comment-cli.js --url "https://www.xiaohongshu.com/explore/xxx" --ex
 
 ## English
 
-Four commands: search (`xhs_search`), posts (`xhs_post`), detail (`xhs_detail`), comments (`xhs_comment`). Caps: search 40, posts 30, comments 20. Default post `limit` is 10; use `--limit 0` for profile counts only. Bare 24-hex ids are rejected; 29-hex user ids are OK for posts. Illegal enums fail before payment. URLs keep `xsec_token`. Mix `--json-args` with flags using the final `request`. Comments without `--expired_at` get a Beijing-time ~6-year cutoff written into `request`; reuse it on paid retry.
+Four commands: search (`xhs_search`), posts (`xhs_post`), detail (`xhs_detail`), comments (`xhs_comment`). Caps: search 16 (default 16), posts 16 (default 10), comments 9 (default 9). Use `--limit 0` on posts for profile counts only. Bare 24-hex ids are rejected; 29-hex user ids are OK for posts. Illegal enums fail before payment. URLs keep `xsec_token`. Mix `--json-args` with flags using the final `request`. Comments without `--expired_at` get a Beijing-time ~6-year cutoff written into `request`; reuse it on paid retry.

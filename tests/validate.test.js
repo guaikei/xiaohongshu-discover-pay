@@ -25,16 +25,16 @@ const root = path.join(__dirname, "..");
 
 const searchSpec = {
   action: "xhs_search",
-  limitText: "付费版笔记搜索最多 40 条。",
+  limitText: "付费版笔记搜索最多 16 条。",
   required: ["keyword"],
   numbers: ["type", "sort", "time", "limit"],
-  defaults: { type: 0, sort: 0, time: 0, limit: 20, out_trade_no: "" },
+  defaults: { type: 0, sort: 0, time: 0, limit: 16, out_trade_no: "" },
   rules: {
     keyword: { kind: "string", label: "关键词", minRunes: 1, maxRunes: 50 },
     type: { kind: "int", flag: "--type", oneOf: [0, 1, 2] },
     sort: { kind: "int", flag: "--sort", oneOf: [0, 1, 2, 3, 4] },
     time: { kind: "int", flag: "--time", oneOf: [0, 1, 2, 3] },
-    limit: { kind: "int", flag: "--limit", min: 1, max: 40, planLimit: true },
+    limit: { kind: "int", flag: "--limit", min: 1, max: 16, planLimit: true },
   },
   body(values) {
     return {
@@ -50,12 +50,12 @@ const searchSpec = {
 const postSpec = {
   action: "xhs_post",
   urlKind: "profile",
-  limitText: "付费版博主笔记最多 30 条。",
+  limitText: "付费版博主笔记最多 16 条。",
   required: ["url"],
   numbers: ["limit"],
   rules: {
     url: { kind: "string", label: "链接", minRunes: 1, maxRunes: 300 },
-    limit: { kind: "int", flag: "--limit", min: 0, max: 30, planLimit: true },
+    limit: { kind: "int", flag: "--limit", min: 0, max: 16, planLimit: true },
   },
   defaults: { limit: 10, out_trade_no: "" },
   body(values) {
@@ -80,14 +80,14 @@ const detailSpec = {
 const commentSpec = {
   action: "xhs_comment",
   urlKind: "note",
-  limitText: "付费版笔记评论最多 20 条。",
+  limitText: "付费版笔记评论最多 9 条。",
   required: ["url"],
   numbers: ["limit"],
   rules: {
     url: { kind: "string", label: "链接", minRunes: 1, maxRunes: 255 },
-    limit: { kind: "int", flag: "--limit", min: 1, max: 20, planLimit: true },
+    limit: { kind: "int", flag: "--limit", min: 1, max: 9, planLimit: true },
   },
-  defaults: { limit: 10, out_trade_no: "", expired_at: "" },
+  defaults: { limit: 9, out_trade_no: "", expired_at: "" },
   body(values) {
     const out = { url: values.url, limit: values.limit };
     if (values.expired_at != null && values.expired_at !== "") out.expired_at = values.expired_at;
@@ -182,7 +182,7 @@ describe("buildPayload", () => {
   });
 
   it("rejects plan limit before payment", () => {
-    const built = buildPayload(searchSpec, { ...searchSpec.defaults, keyword: "露营", limit: 41 });
+    const built = buildPayload(searchSpec, { ...searchSpec.defaults, keyword: "露营", limit: 17 });
     assert.equal(built.error.code, "PLAN_LIMIT");
   });
 
@@ -458,18 +458,18 @@ describe("backend contract", () => {
     const comment = buildPayload(commentSpec, {
       ...commentSpec.defaults,
       url: "https://www.xiaohongshu.com/explore/66a8aaaaaaaaaaaaaaaaaaaa",
-      limit: 20,
+      limit: 9,
       expired_at: "30",
     });
     assert.equal(comment.payload.action, "xhs_comment");
-    assert.equal(comment.payload.limit, 20);
+    assert.equal(comment.payload.limit, 9);
     assert.equal(comment.payload.expired_at, "30");
 
     assert.equal(
       buildPayload(commentSpec, {
         ...commentSpec.defaults,
         url: "https://www.xiaohongshu.com/explore/66a8aaaaaaaaaaaaaaaaaaaa",
-        limit: 21,
+        limit: 10,
       }).error.code,
       "PLAN_LIMIT",
     );
@@ -492,7 +492,7 @@ describe("cli dry-run", () => {
       ],
       [
         "comment-cli.js",
-        ["--url", "https://www.xiaohongshu.com/explore/66a8aaaaaaaaaaaaaaaaaaaa", "--limit", "10", "--dry-run"],
+        ["--url", "https://www.xiaohongshu.com/explore/66a8aaaaaaaaaaaaaaaaaaaa", "--dry-run"],
         "xhs_comment",
       ],
     ];
@@ -503,7 +503,9 @@ describe("cli dry-run", () => {
       assert.equal(json.request.action, action);
       assert.equal(json.request.skill_id, "xiaohongshu-discover-pay");
       assert.equal(json.request.skill_version, pkg.version);
+      if (action === "xhs_search") assert.equal(json.request.limit, 16);
       if (action === "xhs_post") assert.equal(json.request.limit, 10);
+      if (action === "xhs_comment") assert.equal(json.request.limit, 9);
     }
   });
 });
